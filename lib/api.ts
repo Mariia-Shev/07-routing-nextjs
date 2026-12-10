@@ -23,10 +23,11 @@ export interface FetchNotesResponse {
 export const fetchNotes = async (
   search: string,
   page: number,
+  tag?: NoteTag,
   perPage = 12,
 ): Promise<FetchNotesResponse> => {
   const { data } = await api.get<FetchNotesResponse>("/notes", {
-    params: { page, perPage, ...(search && { search }) },
+    params: { page, perPage, ...(search && { search }), ...(tag && { tag }) },
   });
   return data;
 };
